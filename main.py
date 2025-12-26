@@ -36,4 +36,12 @@ def hello_world():
 def hello_world1():
     return "<p>Jenta want to walk mountain</p>"
 
+@app.route('/news/<id>/')
+def show_news_item(id):
+    news_item = news_items[int(id)]
+    return render_template('news_item.html',
+                           id=news_item['id'],
+                           title=news_item['title'],
+                           body=news_item['body'])
+
 
